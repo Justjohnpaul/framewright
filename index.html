@@ -1,0 +1,214 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Framewright • Shaker fascia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#223e37;font:15px/1.5 system-ui}main{max-width:1120px;margin:auto;padding:24px}header,section,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid #ccd2cb;padding-bottom:16px}b,small{letter-spacing:2px;font-size:11px;text-transform:uppercase}h1{font:38px Georgia;margin:22px 0}article{display:grid;grid-template-columns:320px 1fr;gap:24px}aside,figure{margin:0;background:white;border-radius:16px;padding:20px}figure{background:#e3e8e3;min-width:0}label{display:block;flex:1;font-size:13px;margin:7px 0;min-width:0}input,select,button{font:inherit;border:1px solid #cdd5cf;border-radius:8px;padding:10px;color:inherit;background:white}input,select{display:block;width:100%;margin-top:5px;font-size:16px}button{cursor:pointer;font-size:13px}button:hover{background:#cde2d7}button.primary{background:#204f43;color:white;width:100%;margin:15px 0 8px}aside button{width:100%;margin-bottom:6px}svg{display:block;width:100%;height:410px}p{font-size:14px}#info{text-align:center;font-weight:600}#error{color:#a32f16}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #ccd2cb}details{margin-top:18px}summary{cursor:pointer;font-weight:600}@media(max-width:740px){article{display:flex;flex-direction:column}main{padding:12px}svg{height:320px}}@media print{button{display:none}}
+header{flex-wrap:wrap}.coffee{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;background:#ffdd55;color:#20342e;text-decoration:none;border-radius:9px;font:600 14px system-ui}.coffee:hover{background:#ffce28}@media(max-width:600px){header small{display:none}}@media print{.coffee{display:none}}</style>
+<main><header><b>▣ &nbsp; Framewright</b><small>Shaker series / 01</small><a class=coffee href=https://buymeacoffee.com/justjohnpaul target=_blank rel=noopener><span aria-hidden=true>☕</span> Buy me a coffee</a></header>
+<h1>Cabinet fascia designer</h1>
+<article><aside><b>Door size · mm</b>
+<section><label>Width<input id=w value=600></label><label>Height<input id=h value=720></label></section>
+<br><b>Shared profile · mm</b>
+<section><label>Frame width<input id=f value=60></label><label>Thickness<input id=t value=5></label></section>
+<label>Inset from each door edge<input id=e value=1></label>
+<label>Construction<select id=mode><option value=split>Segmented · drop-in dovetails</option><option value=whole>Full strips · square ends</option></select></label>
+<section id=settings><label>Usable bed side<input id=bed value=210></label><label>Joint gap / side<input id=g value=0.2></label></section>
+<hr style="border:0;border-top:1px solid #ddd;margin:16px 0">
+<label style="display:flex;gap:10px;align-items:center;font-weight:600"><input id=handle type=checkbox style="width:18px;height:18px;accent-color:#204f43;margin:0">Add corner handle</label>
+<div id=options hidden><label>Corner viewed from the front<select id=corner><option value=Right-bottom>Bottom right</option><option value=Left-bottom>Bottom left</option><option value=Right-top>Top right</option><option value=Left-top>Top left</option></select></label>
+<label>Hardware<select id=kind><option value=print>Separate printed knob · M4</option><option value=one>Existing knob · one hole</option><option value=two>Existing pull · two vertical holes</option></select></label>
+<p>Generates Ø4.5 mm through-holes for M4 screws in the fascia. Measure from the selected door corner to the first hole centre, in mm.</p>
+<label><input type=checkbox id=auto checked style="display:inline;width:auto"> Centre first hole on corner</label>
+<section id=offsets><label>From side<input id=side value=31></label><label>From top / bottom<input id=enddist value=31></label></section>
+<label id=pitchbox>Hole spacing towards opposite end<input id=pitch value=128></label>
+<section><label>Door thickness<input id=door value=18></label><label>Adhesive gap<input id=gap value=0></label></section>
+<div id=socket><p>Match the pocket to your M4 heat-set insert supplier’s drawing. These are example dimensions.</p>
+<section><label>Pocket Ø<input id=bore value=5.6></label><label>Pocket depth<input id=depth value=9></label></section>
+<label><input type=checkbox id=show style="display:inline;width:auto"> Show knob over hole</label></div>
+<label>Thread engagement<input id=eng value=6></label></div>
+<div id=report style="font-size:13px;margin:12px 0"></div>
+<div id=error role=alert></div>
+<div id=actions><button class=primary id=kit>Download parts · ZIP</button><button id=all>Assembled frame · STL</button><button id=test>Test joint pair · STL</button></div>
+</aside>
+<figure><nav><b>Door preview</b><button id=view>Front view</button><button id=seams>Hide cuts</button></nav><svg id=pic></svg><div id=info></div><p style="text-align:center">The centre is your existing door. Preview assumes an 18 mm slab.</p></figure></article>
+<h2>Cut list</h2><div id=list></div>
+<details open><summary>Making & fitting</summary>
+<p>Measure the actual face of each door. Change only width and height between doors to keep the trim consistent. The inset leaves a narrow border all round. Short fronts need more than twice the trim width plus both insets.</p>
+<p>The ZIP includes fascia STLs, full-size SVG outlines and a CSV cut list. Import in millimetres at 100%. Rotate fascia pieces 180° about X in your slicer to print the visible face down. The separate knob STL is already face down. The assembled STL shows the fascia only. SVG outlines have no kerf or cutter compensation. For a saw or router, choose full strips. Square internal dovetail corners suit printing.</p>
+<p>For segmented trim, enter the smaller usable bed dimension after allowing for brims. Print the test pair first. Lower the socket over the tab from above and adjust the gap if needed. The joint aligns the strips in-plane. It does not latch onto the door. Numbered pieces run left to right or bottom to top. Lengths include tabs.</p>
+<p>Remove handles and dry-fit on the door laid flat. Place full-height sides first, then fit the horizontal rails between them. Check hinge swing, neighbouring fronts and handle positions before bonding. With Add corner handle selected, the generator cuts a 4.5 mm hole through the fascia for each M4 screw. It does not drill the door. Align with existing holes or mark and drill the removed door separately after checking clearance. Keep glue and paint out of the holes. For a printed knob, test the pocket and fit a matching brass heat-set insert flush in its base. Pass the screw from inside the door through the door and fascia into the handle. Verify actual thread engagement, include any washer thickness and check that the screw does not bottom out before tightening. Use a compatible adhesive on the flat backs of all pieces, following its preparation and curing instructions. Test on a hidden area first. Fill seams and paint to match if desired.</p></details></main>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>+x.toFixed(5)
+let parts=[],T,F,G,D,prefix,front=false,lines=true,csv
+function strip(L,n,i){
+ let a=i*L/n,b=(i+1)*L/n,m=F/2,k=F*.12,r=F*.2
+ function end(x,s){return [[x,0],[x,m-k-s],[x+D+s,m-r-1.5*s],[x+D+s,m+r+1.5*s],[x,m+k+s],[x,F]]}
+ return [[a,0],...(i<n-1?end(b,0):[[b,0],[b,F]]),[a,F],...(i?end(a,G).slice(1,-1).reverse():[])]
+}
+function rings([x,y]){
+ return [[10,0],[7,3],[7,17],[16,26],[16,29],[15,30]].map(([r,h])=>({z:T+h,p:Array.from({length:40},(_,i)=>{
+ let a=Math.PI*(i/20-0.75);return [x+r*Math.cos(a),y+r*Math.sin(a)]
+ })}))
+}
+let printed,report,bore,depth
+function circle(x,y,r=2.25){return Array.from({length:48},(_,i)=>[x+r*Math.sin(i*Math.PI/24),y-r*Math.cos(i*Math.PI/24)])}
+function knobMesh(){
+ let layers=rings([0,0]).map(l=>l.p.map(([x,y])=>[x,y,30+T-l.z])).reverse()
+ layers.push(...[30,30-depth].map(z=>layers[0].map(([x,y])=>[x*bore/30,y*bore/30,z])))
+ let faces=[]
+ layers.forEach((a,j)=>a.forEach((u,i)=>{
+ let k=(i+1)%a.length,v=a[k],b=layers[j+1]
+ if(!j)faces.push([[0,0,0],v,u])
+ if(b)faces.push([u,v,b[k]],[u,b[k],b[i]])
+ else faces.push([[0,0,30-depth],u,v])
+ }))
+ return faces
+}
+function build(){
+ let enabled=$('handle').checked,corner=$('corner').value
+ $('options').hidden=!enabled
+ let split=$('mode').value=='split'
+ $('settings').style.display=split?'flex':'none'
+ $('test').hidden=!split
+ let [W,H,f,t,e,B,g]=['w','h','f','t','e','bed','g'].map(id=>$(id).value.trim()===''?NaN:Number($(id).value))
+ let X=W-2*e,Y=H-2*e,A=X-2*f,C=Y-2*f
+ if(!(W<=5000&&H<=5000&&e>=0&&f>=10&&f<=300&&t>=.5&&t<=50&&A>=1&&C>=1))throw Error('Check dimensions. Allow at least 1 mm of opening. Trim 10–300 mm, thickness 0.5–50 mm, door up to 5000 mm.')
+ if(split&&!(B>=f&&B<=5000&&g>=0&&g<=Math.min(1,f*.04)))throw Error('Bed must fit the trim width. Gap must be 0–1 mm and at most 4% of trim width.')
+ F=f;T=t;G=g;D=F*.2;parts=[];prefix='Shaker-'+[W,H,F,T,e,...(split?[B,g]:[])].join('-')
+ let two=$('kind').value=='two',auto=$('auto').checked,holes=[]
+ printed=enabled&&$('kind').value=='print'
+ $('report').textContent=report=''
+ $('socket').hidden=!printed;$('pitchbox').hidden=!two;$('offsets').style.display=auto?'none':'flex'
+ if(enabled){
+ let num=id=>$(id).value.trim()?Number($(id).value):NaN
+ let side=auto?e+F/2:num('side'),end=auto?e+F/2:num('enddist'),pitch=num('pitch'),door=num('door'),gap=num('gap'),eng=num('eng')
+ bore=num('bore');depth=num('depth')
+ if(!(door>0&&door<=100&&gap>=0&&gap<=10&&eng>0&&eng<=50))throw Error('Check door, adhesive and thread dimensions.')
+ if(printed&&!(bore>=4&&bore<=9&&depth>=4&&depth<=16&&eng+0.5<=depth))throw Error('Use a 4–9 mm pocket diameter, 4–16 mm depth and leave at least 0.5 mm beyond the screw tip.')
+ if(two&&!(pitch>=10))throw Error('Enter spacing of at least 10 mm.')
+ let margin=printed?17:5
+ if(!(side-e>=margin&&side-e<=F-margin&&end-e>=margin&&end-e+(two?pitch:0)<=Y-margin))throw Error('Hole outside the upright or too close to an edge. Check trim width and offsets.')
+ for(let d of two?[end,end+pitch]:[end])holes.push([corner.startsWith('Left')?side:W-side,corner.endsWith('top')?H-d:d])
+ prefix+='-'+corner+'-'+$('kind').value+'-'+side+'-'+end+(two?'-'+pitch:'')+(printed?'-'+bore+'x'+depth:'')
+ report=corner+' • Ø4.5 mm through fascia, '+side+' mm from side, '+(two?[end,fmt(end+pitch)].join(' and '):end)+' mm from selected end. '+(printed?'Separate Ø32 × 30 mm knob, insert pocket Ø'+bore+' × '+depth+' mm. ':'')+'M4 target length under head = '+door+' door + '+gap+' adhesive + '+T+' trim + '+eng+' engagement = '+fmt(door+gap+T+eng)+' mm. Add washer thickness. Confirm usable thread depth before fitting.'
+ }
+ for(let [name,L,x,y,v] of [['Left',Y,e,e,true],['Right',Y,W-e-F,e,true],['Bottom',A,e+F,e,false],['Top',A,e+F,H-e-F,false]]){
+ let n=split&&L>B?Math.ceil(L/(B-D)):1
+ for(let i=0;i<n;i++){
+ let p=strip(L,n,i),q=p.map(([u,z])=>v?[x+F-z,y+u]:[x+u,y+z])
+ p=p.map(([u,z])=>[u-i*L/n,z])
+ let selected=holes.filter(([a,b])=>v&&a>x&&a<x+F&&b-y>=i*L/n&&b-y<(i+1)*L/n)
+ if(selected.length){
+ p.holes=selected.map(([a,b])=>[b-y-i*L/n,x+F-a]).sort((a,b)=>a[0]-b[0])
+ for(let [u] of p.holes)if(u<(i?D+G:0)+5||u>L/n-5)throw Error('Hole too close to a joint. Change bed size, offsets or choose full strips.')
+ q.holes=selected;q.source=p;q.place=([u,z,h])=>[x+F-z,y+i*L/n+u,h]
+ if(printed&&$('show').checked)q.knob=selected[0]
+ mesh(p)
+ }
+ parts.push({name:name+'-'+(i+1)+(selected.length?'-M4':''),p,q,len:Math.max(...p.map(a=>a[0]))})
+ }}
+ $('info').textContent=fmt(X)+' × '+fmt(Y)+' mm frame   /   '+fmt(A)+' × '+fmt(C)+' mm opening   /   '+parts.length+' trim pieces'+(printed?' + knob':'')
+ let rows=parts.map(o=>[o.name,fmt(o.len),F,T])
+ $('report').textContent=report
+ if(printed)rows.push(['Knob-M4',32,32,30])
+ rows.unshift(['Piece','Length (mm)','Width (mm)','Depth (mm)'])
+ csv=rows.map(r=>r.join(',')).join('\r\n')
+ $('list').innerHTML='<table>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>'
+ draw(W,H)
+}
+function draw(W,H){
+ let s='',bounds=[],project=([x,y],z)=>front?[x,-y]:[x*.94+z*.65,-y+x*.16-z*.48]
+ function poly(p,z,color,stroke='none'){
+ let a=p.map((u,i)=>project(u,Array.isArray(z)?z[i]:z));bounds.push(...a)
+ s+='<polygon points="'+a.join(' ')+'" fill="'+color+'" stroke="'+stroke+'" stroke-width=".65" vector-effect="non-scaling-stroke"/>'
+ }
+ function block(p,z,h,c){
+ p.forEach((u,i)=>{let v=p[(i+1)%p.length];poly([u,v,v,u],[z,z,h,h],u[0]==v[0]?'#91988f':'#afb4aa')})
+ poly(p,h,c)
+ }
+ block([[0,0],[W,0],[W,H],[0,H]],-18,0,'#d2d4cb')
+ for(let {q} of parts)block(q,0,T,'#fdfbf3')
+ for(let {q} of parts)poly(q,T,'#fdfbf3',lines?'#69786f':'#fdfbf3')
+ for(let {q} of parts)for(let [x,y] of q.holes||[])poly(circle(x,y),T,'#183931','#183931')
+ for(let {q} of parts)if(q.knob){
+ let levels=rings(q.knob)
+ for(let j=1;j<levels.length;j++){
+ let a=levels[j-1],b=levels[j]
+ a.p.forEach((u,i)=>{let k=(i+1)%40,c=Math.round(163+37*Math.cos(Math.PI*i/20))
+ poly([u,a.p[k],b.p[k],b.p[i]],[a.z,a.z,b.z,b.z],'rgb('+c+','+c+','+(c-9)+')')})
+ poly(b.p,b.z,'#faf8ef','#686e65')
+ }
+ }
+ let [x,y]=[0,1].map(i=>bounds.map(a=>a[i])),lo=Math.min,hi=Math.max,pad=Math.max(W,H)*.06
+ $('pic').setAttribute('viewBox',[lo(...x)-pad,lo(...y)-pad,hi(...x)-lo(...x)+2*pad,hi(...y)-lo(...y)+2*pad].join(' '))
+ $('pic').innerHTML=s
+}
+function mesh(p){
+ let cross=([x,y],[a,b],[u,v])=>(a-x)*(v-y)-(b-y)*(u-x)
+ let r=p.slice(),faces=[],z=(a,h)=>[...a,h]
+ function cap(r,h,reverse=false){
+ while(r.length>2){
+ let i=r.findIndex((b,i)=>{
+ let a=r.at(i-1),c=r[(i+1)%r.length]
+ return cross(a,b,c)>1e-9&&!r.some(d=>d!==a&&d!==b&&d!==c&&Math.min(cross(a,b,d),cross(b,c,d),cross(c,a,d))>=-1e-9)})
+ if(i<0)throw Error('Invalid outline')
+ let tri=[r.at(i-1),r[i],r[(i+1)%r.length]]
+ faces.push((reverse?tri.reverse():tri).map(a=>z(a,h)));r.splice(i,1)
+ }
+ }
+ if(p.source)return mesh(p.source).map(tri=>tri.map(p.place))
+ let anchors=(p.holes||[]).map(([x])=>[x,0]),outer=[p[0],...anchors,...p.slice(1)],outline=[p[0]]
+ function walls(loop){loop.forEach((a,i)=>{let b=loop[(i+1)%loop.length];faces.push([z(a,0),z(b,0),z(b,T)],[z(a,0),z(b,T),z(a,T)])})}
+ anchors.forEach((a,i)=>{
+ let h=circle(...p.holes[i]),b=h[0];h.reverse();walls(h)
+ outline.push(a,b,...h,a)
+ })
+ outline.push(...p.slice(1))
+ cap(outline.slice(),0,true);cap(outline,T);walls(outer)
+ return faces
+}
+function stl(ps){
+ let faces=ps?ps.flatMap(mesh):knobMesh(),buf=new Uint8Array(84+50*faces.length),v=new DataView(buf.buffer)
+ v.setUint32(80,faces.length,true)
+ faces.forEach(([a,b,c],i)=>{
+ let u=b.map((x,j)=>x-a[j]),w=c.map((x,j)=>x-a[j])
+ let n=u.map((_,j)=>u[(j+1)%3]*w[(j+2)%3]-u[(j+2)%3]*w[(j+1)%3]),l=Math.hypot(...n)
+ ;[...n.map(x=>x/l),...a,...b,...c].forEach((x,j)=>v.setFloat32(84+50*i+j*4,x,true))
+ });return buf
+}
+const enc=s=>new TextEncoder().encode(s)
+function zip(files){
+ let out=[],dir=[],pos=0,size=0
+ function header(...nums){let a=[];for(let x of nums){a.push(x&255,x>>>8&255);if(typeof x=='string')a.push(x>>>16&255,x>>>24&255)}return new Uint8Array(a)}
+ for(let [name,data] of files){
+ let crc=-1
+ for(let x of data){crc^=x;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ let n=enc(name),fields=[20,0,0,0,33,String(~crc),String(data.length),String(data.length),n.length,0]
+ let h=header('67324752',...fields),d=header('33639248',20,...fields,0,0,0,'0',String(pos))
+ out.push(h,n,data);dir.push(d,n);pos+=h.length+n.length+data.length;size+=d.length+n.length
+ }
+ return new Blob([...out,...dir,header('101010256',0,0,files.length,files.length,String(size),String(pos),0)],{type:'application/zip'})
+}
+function kit(){
+ let files=[['cut-list.csv',enc(csv)]]
+ if(printed)files.push(['Knob-M4.stl',stl(null)])
+ if(report)files.push(['Fitting.txt',enc(report+'\n'+document.querySelector('details').textContent)])
+ for(let {name,p,len} of parts){
+ files.push([name+'.stl',stl([p])],[name+'.svg',enc('<svg xmlns="http://www.w3.org/2000/svg" width="'+len+'mm" height="'+F+'mm" viewBox="0 0 '+len+' '+F+'"><polygon points="'+p.map(([x,y])=>[x,F-y]).join(' ')+'" fill="none" stroke="black" stroke-width="0.01"/>'+(p.holes||[]).map(([x,y])=>'<circle cx="'+x+'" cy="'+(F-y)+'" r="2.25" fill="none" stroke="black" stroke-width="0.01"/>').join('')+'</svg>')])
+ }return zip(files)
+}
+function save(data,suffix){
+ let a=document.createElement('a');a.download=prefix+suffix;a.href=URL.createObjectURL(new Blob([data]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function update(){
+ $('error').textContent='';$('actions').hidden=false
+ try{build()}catch(err){$('report').textContent='';$('error').textContent=err.message;$('actions').hidden=true;for(let id of ['info','pic','list'])$(id).innerHTML=''}
+}
+$('kit').onclick=()=>save(kit(),'.zip')
+$('all').onclick=()=>save(stl(parts.map(o=>o.q)),'-assembly.stl')
+$('test').onclick=()=>save(stl([strip(F*.7,2,0),strip(F*.7,2,1).map(([x,y])=>[x+D+F*.08,y])]),'-test.stl')
+$('view').onclick=()=>{front=!front;$('view').textContent=front?'Angled view':'Front view';update()}
+$('seams').onclick=()=>{lines=!lines;$('seams').textContent=lines?'Hide cuts':'Show cuts';update()}
+document.querySelectorAll('input,select').forEach(el=>{if(el.tagName=='INPUT'&&el.type!='checkbox'){el.type='number';el.step='any'}el.oninput=update})
+update()
+</script>
+
+
